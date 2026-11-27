@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TreeTableColumn?>
+<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cine.ui.AdminReservasController" styleClass="pantalla">
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+    <top>
+        <VBox spacing="10">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Reservas por película y función" styleClass="titulo"/>
+            <HBox spacing="12" alignment="BOTTOM_LEFT" styleClass="filtros">
+                <VBox spacing="4">
+                    <Label text="Sala" styleClass="etiqueta-campo"/>
+                    <ComboBox fx:id="cmbSala" prefWidth="170"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Película" styleClass="etiqueta-campo"/>
+                    <ComboBox fx:id="cmbPelicula" prefWidth="200"/>
+                </VBox>
+                <CheckBox fx:id="chkCanceladas" text="Ver canceladas" selected="true"/>
+                <CheckBox fx:id="chkPasadas" text="Incluir funciones pasadas"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Exportar CSV" onAction="#exportar" styleClass="boton-secundario"/>
+            </HBox>
+            <Label fx:id="lblAviso" visible="false" managed="false"/>
+        </VBox>
+    </top>
+    <center>
+        <TreeTableView fx:id="arbol" showRoot="false">
+            <columns>
+                <TreeTableColumn fx:id="colDescripcion" text="Película / Día / Función / Reserva" prefWidth="250"/>
+                <TreeTableColumn fx:id="colSala" text="Sala" prefWidth="80"/>
+                <TreeTableColumn fx:id="colDetalle" text="Butacas / ocupación" prefWidth="170"/>
+                <TreeTableColumn fx:id="colImporte" text="Importe" prefWidth="110"/>
+                <TreeTableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
+            </columns>
+            <placeholder><Label text="No hay funciones para estos filtros."/></placeholder>
+        </TreeTableView>
+    </center>
+    <right>
+        <VBox spacing="12" prefWidth="250" minWidth="240">
+            <BorderPane.margin><Insets left="18"/></BorderPane.margin>
+            <VBox styleClass="tarjeta" spacing="6">
+                <Label text="Resumen" styleClass="subtitulo"/>
+                <Label fx:id="lblResumen" wrapText="true" minHeight="-Infinity" styleClass="texto-tarjeta"/>
+            </VBox>
+            <VBox fx:id="panelReserva" styleClass="tarjeta-suave" spacing="8" visible="false" managed="false">
+                <Label fx:id="lblCodigo" styleClass="codigo-reserva"/>
+                <Label fx:id="lblDetalle" wrapText="true" minHeight="-Infinity"/>
+                <Button fx:id="btnCancelar" text="Cancelar reserva" onAction="#cancelar" styleClass="boton-peligro"
+                        maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </right>
+</BorderPane>

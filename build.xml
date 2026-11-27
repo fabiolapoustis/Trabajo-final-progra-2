@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CineUTN" default="default" basedir=".">
+    <description>Sistema de reservas de un cine - Programacion 2 - UTN FRA.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <target name="-post-init">
+        <fail message="${line.separator}No se encuentra JavaFX en: ${javafx.lib}${line.separator}Corrija la propiedad javafx.lib en nbproject/project.properties (carpeta lib del JavaFX SDK).">
+            <condition>
+                <not><available file="${javafx.lib}/javafx.controls.jar"/></not>
+            </condition>
+        </fail>
+    </target>
+
+    <target name="verificar" depends="compile" description="Ejecuta los casos de verificación">
+        <java classname="cine.verificacion.VerificacionCasos" fork="true" failonerror="true">
+            <classpath>
+                <pathelement path="${run.classpath}"/>
+            </classpath>
+            <jvmarg value="-Dstdout.encoding=UTF-8"/>
+        </java>
+    </target>
+</project>

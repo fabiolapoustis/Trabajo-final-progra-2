@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cine.ui.AdminCarteleraController" styleClass="pantalla" spacing="12">
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+    <Label text="Cartelera" styleClass="titulo"/>
+
+    <VBox styleClass="tarjeta" spacing="10">
+        <Label text="Agregar función" styleClass="subtitulo"/>
+        <HBox spacing="12" alignment="BOTTOM_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Película (de las registradas en Películas)" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbPelicula" maxWidth="Infinity" promptText="Elegí una película"/>
+            </VBox>
+            <Label fx:id="lblDatosPelicula" styleClass="texto-destacado" minWidth="-Infinity">
+                <padding><Insets bottom="8"/></padding>
+            </Label>
+            <Button text="Ver todas las funciones" onAction="#verTodas" styleClass="boton-secundario" minWidth="-Infinity"/>
+        </HBox>
+        <HBox spacing="12" alignment="BOTTOM_LEFT">
+            <VBox spacing="4" prefWidth="170">
+                <Label text="Sala" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="cmbSala" maxWidth="Infinity" promptText="Elegir sala"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="170">
+                <Label text="Fecha" styleClass="etiqueta-campo"/>
+                <DatePicker fx:id="dpFecha" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="110">
+                <Label text="Horario" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtHora" promptText="20:30"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="120">
+                <Label text="Precio" styleClass="etiqueta-campo"/>
+                <TextField fx:id="txtPrecio" promptText="9000"/>
+            </VBox>
+            <Label fx:id="lblFin" styleClass="ayuda" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <padding><Insets bottom="8"/></padding>
+            </Label>
+            <Button text="Agregar función" onAction="#agregar" styleClass="boton-principal"/>
+        </HBox>
+    </VBox>
+    <Label fx:id="lblAviso" visible="false" managed="false"/>
+
+    <Label fx:id="lblTabla" styleClass="subtitulo"/>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPelicula" text="Película" prefWidth="145"/>
+            <TableColumn fx:id="colDuracion" text="Duración" prefWidth="82"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="92"/>
+            <TableColumn fx:id="colHorario" text="Horario" prefWidth="110"/>
+            <TableColumn fx:id="colSala" text="Sala" prefWidth="68"/>
+            <TableColumn fx:id="colPrecio" text="Precio" prefWidth="108"/>
+            <TableColumn fx:id="colOcupacion" text="Ocupadas" prefWidth="88"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="85"/>
+            <TableColumn fx:id="colAccion" text="Acción" prefWidth="175"/>
+        </columns>
+        <placeholder><Label fx:id="lblVacio" text="No hay funciones."/></placeholder>
+    </TableView>
+</VBox>

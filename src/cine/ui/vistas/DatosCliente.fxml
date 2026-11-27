@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cine.ui.DatosClienteController" styleClass="pantalla" spacing="14">
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+    <Label text="Tus datos" styleClass="titulo"/>
+    <Label fx:id="lblAviso" visible="false" managed="false"/>
+
+    <HBox spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Nombre y apellido *" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtNombre" promptText="Ej.: Martín Gómez"/>
+        </VBox>
+        <VBox spacing="4" prefWidth="260">
+            <Label text="DNI *" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtDni" promptText="7 u 8 dígitos"/>
+        </VBox>
+    </HBox>
+
+    <VBox styleClass="tarjeta" spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="Lo que estás reservando" styleClass="subtitulo"/>
+        <HBox spacing="28">
+            <Label fx:id="lblPelicula" styleClass="texto-tarjeta-fuerte"/>
+            <Label fx:id="lblDia" styleClass="texto-tarjeta"/>
+            <Label fx:id="lblHorario" styleClass="texto-tarjeta"/>
+            <Label fx:id="lblSala" styleClass="texto-tarjeta"/>
+        </HBox>
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS" prefHeight="180">
+            <columns>
+                <TableColumn fx:id="colButaca" text="Butaca" prefWidth="110"/>
+                <TableColumn fx:id="colTipo" text="Tipo de entrada" prefWidth="230"/>
+                <TableColumn fx:id="colImporte" text="Importe" prefWidth="150"/>
+            </columns>
+        </TableView>
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="lblDescuento" styleClass="ayuda"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTotal" styleClass="total"/>
+        </HBox>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Cancelar reserva" onAction="#cancelarReserva" styleClass="boton-peligro"/>
+        <Button text="← Volver a butacas" onAction="#volver" styleClass="boton-secundario"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Continuar →" onAction="#continuar" styleClass="boton-principal" defaultButton="true"/>
+    </HBox>
+</VBox>

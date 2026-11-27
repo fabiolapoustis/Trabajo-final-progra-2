@@ -1,0 +1,6 @@
+package cine.ui;
+
+public enum Seccion {
+    CARTELERA, CONSULTAR,
+    ADMIN_CARTELERA, ADMIN_RESERVAS, ADMIN_PELICULAS, ADMIN_SALAS
+}

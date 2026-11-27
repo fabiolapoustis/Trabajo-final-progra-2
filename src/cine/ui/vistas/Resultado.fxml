@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cine.ui.ResultadoController" styleClass="pantalla" spacing="16">
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+
+    <Label fx:id="lblIcono" styleClass="resultado-icono"/>
+    <Label fx:id="lblTitulo" styleClass="titulo"/>
+    <Label fx:id="lblMensaje" wrapText="true" minHeight="-Infinity" maxWidth="760"/>
+
+    <VBox fx:id="tarjeta" styleClass="tarjeta" spacing="10" maxWidth="760">
+        <Label fx:id="lblCodigo" styleClass="codigo-reserva"/>
+        <Label fx:id="lblPelicula" styleClass="texto-tarjeta-fuerte"/>
+        <Label fx:id="lblFuncion" styleClass="texto-tarjeta"/>
+        <Label fx:id="lblCliente" styleClass="texto-tarjeta"/>
+        <VBox fx:id="cajaEntradas" spacing="6"/>
+        <Label fx:id="lblTotal" styleClass="total"/>
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10" alignment="CENTER_LEFT" maxWidth="760">
+        <Button fx:id="btnSecundario" onAction="#accionSecundaria" styleClass="boton-secundario"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnPrincipal" onAction="#accionPrincipal" styleClass="boton-principal" defaultButton="true"/>
+    </HBox>
+</VBox>

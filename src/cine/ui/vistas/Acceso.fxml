@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="cine.ui.AccesoController" styleClass="acceso-fondo">
+    <VBox styleClass="acceso-tarjeta" spacing="16" alignment="TOP_CENTER"
+          maxWidth="420" maxHeight="-Infinity">
+        <padding><Insets top="34" right="38" bottom="28" left="38"/></padding>
+
+        <VBox alignment="CENTER" spacing="2">
+            <Label text="CINE UTN" styleClass="acceso-marca-tarjeta"/>
+            <Label text="Sistema de reservas" styleClass="acceso-texto"/>
+        </VBox>
+
+        <Label text="Mirá la cartelera, elegí tus butacas y reservá tus entradas."
+               styleClass="acceso-texto" wrapText="true" textAlignment="CENTER" minHeight="-Infinity"/>
+
+        <Button text="Ingresar como usuario" onAction="#ingresarUsuario"
+                styleClass="boton-principal, boton-grande" maxWidth="Infinity" defaultButton="true"/>
+
+        <Separator/>
+
+        <Hyperlink fx:id="lnkAdmin" text="Ingresar como administrador" onAction="#mostrarAdmin"
+                   styleClass="acceso-enlace-admin"/>
+
+        <VBox fx:id="panelAdmin" spacing="8" visible="false" managed="false">
+            <Label text="Contraseña de administrador" styleClass="etiqueta-campo"/>
+            <PasswordField fx:id="txtContrasena" onAction="#ingresarAdmin"/>
+            <Label fx:id="lblAviso" visible="false" managed="false" maxWidth="Infinity"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Hyperlink text="Cancelar" onAction="#ocultarAdmin" styleClass="acceso-enlace-admin"/>
+                <Button text="Ingresar" onAction="#ingresarAdmin" styleClass="boton-secundario"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cine.ui.AdminSalasController" styleClass="pantalla">
+    <padding><Insets top="22" right="28" bottom="22" left="28"/></padding>
+    <top>
+        <VBox spacing="8">
+            <padding><Insets bottom="12"/></padding>
+            <Label text="Salas" styleClass="titulo"/>
+            <Label fx:id="lblAviso" visible="false" managed="false"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colNombre" text="Sala" prefWidth="200"/>
+                <TableColumn fx:id="colDistribucion" text="Distribución" prefWidth="210"/>
+                <TableColumn fx:id="colCapacidad" text="Butacas" prefWidth="90"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+            </columns>
+            <placeholder><Label text="No hay salas registradas."/></placeholder>
+        </TableView>
+    </center>
+    <right>
+        <VBox styleClass="tarjeta" spacing="8" prefWidth="300" minWidth="290" maxHeight="-Infinity">
+            <BorderPane.margin><Insets left="18"/></BorderPane.margin>
+            <Label fx:id="lblModo" text="Registrar sala" styleClass="subtitulo"/>
+            <Label text="Nombre *" styleClass="etiqueta-campo"/>
+            <TextField fx:id="txtNombre" promptText="Ej.: Sala 4"/>
+            <HBox spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Filas *" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtFilas" text="6"/>
+                </VBox>
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Butacas por fila *" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtButacas" text="6"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="lblCapacidad" styleClass="texto-destacado" wrapText="true" minHeight="-Infinity"/>
+            <Button text="Guardar" onAction="#guardar" styleClass="boton-principal" maxWidth="Infinity"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="Nueva" onAction="#nueva" styleClass="boton-secundario" minWidth="-Infinity"/>
+                <Button fx:id="btnDesactivar" text="Dar de baja" onAction="#desactivar" styleClass="boton-secundario" minWidth="-Infinity"/>
+                <Button fx:id="btnReactivar" text="Dar de alta" onAction="#reactivar" styleClass="boton-secundario" minWidth="-Infinity"/>
+            </FlowPane>
+            <Label fx:id="lblNota" styleClass="ayuda" wrapText="true" minHeight="-Infinity"
+                   text="Las salas del cine tienen 36 butacas (6 filas de la A a la F, números 1 a 6). La distribución no se cambia después de crear la sala porque las reservas apuntan a esas butacas."/>
+        </VBox>
+    </right>
+</BorderPane>
