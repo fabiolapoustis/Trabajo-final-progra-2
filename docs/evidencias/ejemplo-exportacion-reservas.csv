@@ -1,6 +1,0 @@
-﻿codigo;estado;fecha_reserva;dni_cliente;nombre_cliente;pelicula;sala;fecha_funcion;hora_funcion;butacas;cant_general;cant_estudiante;importe_total;fecha_cancelacion
-R-00005;Cancelada;01/12/2026 10:00;35555666;Diego Sosa;El último faro;Sala 3;02/12/2026;20:00;B4;1;0;12500,00;01/12/2026 10:00
-R-00004;Confirmada;01/12/2026 10:00;28999000;Marta Ruiz;Risas en el subte;Sala 2;02/12/2026;16:00;C3, C4;2;0;18000,00;
-R-00003;Confirmada;01/12/2026 10:00;30123456;Ana Gómez;La casa del bosque;Sala 1;02/12/2026;21:00;D5;1;0;9000,00;
-R-00002;Confirmada;01/12/2026 10:00;40111222;Lucas Pérez;Galaxia Sur;Sala 1;02/12/2026;15:00;A1, A2;0;2;12600,00;
-R-00001;Confirmada;01/12/2026 10:00;30123456;Ana Gómez;Galaxia Sur;Sala 1;02/12/2026;15:00;D3, D4, D5;2;1;24300,00;
