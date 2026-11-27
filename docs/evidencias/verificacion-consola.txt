@@ -1,0 +1,47 @@
+=== VERIFICACIÓN DEL SISTEMA DE RESERVAS ===
+Fecha simulada: 2026-12-01T10:00
+Archivo temporal: <carpeta temporal>/cine.dat
+
+[OK]    1. Reserva de varias butacas
+        Reserva R-00006 con butacas F1, F2, F3, total 24300.00
+[OK]    2. Rechazo de una butaca ocupada
+        Rechazada: La butaca F1 ya está reservada para esta función.
+[OK]    3. Misma ubicación en otra función
+        F1 reservada también para la función #2 (R-00007)
+[OK]    4. Cancelación y reutilización de butacas
+        R-00008 cancelada (conserva historial; segunda cancelación rechazada: "La reserva R-00008 ya estaba cancelada."); H12 reutilizada en R-00009
+[OK]    5. Rechazo de funciones superpuestas
+        Rechazada: La sala ya tiene una función entre las 15:00 y las 17:08 ("Galaxia Sur", 02/12/2026). | Aceptada sin superposición: #13
+[OK]    6. Precios por polimorfismo
+        General $9000.00, Estudiante $6300.00 (30% desc.), total $15300.00
+[OK]    7. Importe confirmado se conserva si cambia el precio
+        Función ahora a $15000; la reserva R-00010 sigue en $9000.00
+[OK]    8. Exportación a CSV
+        reservas.csv con 10 reservas. Encabezado: codigo;estado;fecha_reserva;dni_cliente;nombre_cliente;pelicula;sala;fecha_funcion;hora_funcion;butacas;cant_general;cant_estudiante;importe_total;fecha_cancelacion
+[OK]    9. Guardado y recuperación del estado completo (reinicio)
+        Recuperado: 5 películas, 3 salas, 13 funciones, 9 clientes, 10 reservas; relaciones y disponibilidad intactas
+[OK]    10. Datos incompletos o incorrectos (sin cierre)
+        Todos rechazados con mensaje claro y sin perder el estado:
+      - DNI inválido: El DNI debe tener 7 u 8 dígitos (sin letras).
+      - Sin butacas: Seleccione al menos una butaca.
+      - Nombre vacío: El nombre del cliente es obligatorio.
+      - Butaca inexistente: La butaca Z99 no existe en Sala 1.
+      - Duración 0: La duración debe estar entre 1 y 600 minutos.
+      - Título vacío: El título de la película es obligatorio.
+      - Precio negativo: El precio debe ser mayor a cero.
+      - Hora inválida: La hora debe tener el formato HH:mm, por ejemplo 20:30.
+      - Función en el pasado: La función debe programarse para una fecha y hora futuras.
+[OK]    Extra: no se reservan funciones que ya comenzaron
+        Rechazada: La función ya comenzó: no admite reservas.
+[OK]    Extra: ingreso de usuario y de administrador
+        Usuario entra sin clave; admin con "admin"; clave incorrecta: Contraseña incorrecta.
+[OK]    Extra: dar de baja y de alta una función
+        Baja y alta OK; alta rechazada si otra función ocupa el horario: No se puede dar de alta: la sala ya tiene una función entre las 18:00 y las 20:08 ("Galaxia Sur").
+[OK]    Extra: baja lógica protegida
+        Película: No se puede dar de baja "Galaxia Sur": tiene 6 función(es) programada(s). Primero hay que dar de baja esas funciones. | Sala: No se puede dar de baja Sala 1: tiene 7 función(es) programada(s). Primero hay que dar de baja esas funciones. | Función: La función tiene 5 reserva(s) confirmada(s). Hay que cancelarlas antes de darla de baja.
+[OK]    Extra: si falla la escritura, no se anuncia el guardado y se deshace
+        PersistenciaException (no NegocioException): No se pudo guardar en <carpeta temporal>/no-es-carpeta/cine.dat...
+[OK]    Extra: archivo dañado se informa sin sobrescribirlo
+        PersistenciaException: archivo conservado intacto
+
+=== RESULTADO: 16 aprobados, 0 fallidos ===
